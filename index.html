@@ -11,8 +11,10 @@
 body{margin:0;background:#faf9f4;color:#1c334b;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic",system-ui,sans-serif}
 .wrap{max-width:1150px;width:90%;margin:auto}
 
-header,footer,.bottom,h2,nav{display:flex;align-items:center;justify-content:space-between}
-header{padding:44px 0 32px;gap:20px;flex-wrap:wrap}
+.bar,footer,.bottom,h2,nav{display:flex;align-items:center;justify-content:space-between}
+header{position:sticky;top:0;z-index:10;background:#faf9f4;border-bottom:1px solid #dadfdc;margin-bottom:22px}
+.bar{padding:20px 0;gap:16px;flex-wrap:wrap}
+html{scroll-padding-top:var(--header-height,120px)}
 h1{font-size:clamp(26px,3vw,36px);margin:0;letter-spacing:.045em}
 nav{gap:10px}
 nav button{font-family:inherit;color:inherit;cursor:pointer;padding:9px 18px;background:white;border:1px solid #d9dfdf;border-radius:30px;font-size:15px;font-weight:700;display:flex;align-items:center;gap:10px}
@@ -50,21 +52,22 @@ footer{border-top:1px solid #dadfdc;padding:23px 0 32px}
 footer{font-size:13px;color:#566776;gap:10px;flex-wrap:wrap;margin-top:20px}
 @media(min-width:801px){.info p{min-height:5.4em}}
 @media(max-width:800px){
-header{padding:26px 0 22px;gap:16px}nav{width:100%;gap:8px}nav button{flex:1;justify-content:center;padding:8px 0;gap:6px}
+header{margin-bottom:14px}.bar{padding:12px 0;gap:9px}h1{font-size:22px}nav{width:100%;gap:8px}nav button{flex:1;justify-content:center;padding:8px 0;gap:6px}
 main{grid-template-columns:1fr;gap:10px}h2{font-size:19px;margin-bottom:12px;padding-top:9px;border-width:3px}
 .card{display:grid;grid-template-columns:36% 1fr;border-radius:18px;margin-bottom:16px}.art{display:grid;align-items:center}.art svg{height:auto}
 .info{padding:15px}h3{font-size:19px;margin-bottom:5px}.info p{font-size:14px;margin-bottom:10px;line-height:1.6}.bottom{padding-top:8px;font-size:14px}.arrow{width:26px;height:26px;font-size:18px}footer{font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
 </style></head>
-<body><div class="wrap">
-<header><h1>学習用アプリ一覧</h1>
+<body>
+<header><div class="wrap bar"><h1>学習用アプリ一覧</h1>
 <nav aria-label="教科で絞り込み">
 <button data-filter="all" aria-pressed="true" style="--ink:#1c334b;--paper:#e7edf3">すべて</button>
 <button data-filter="math" aria-pressed="false" style="--ink:#2857bc;--paper:#e3edff">算数</button>
 <button data-filter="social" aria-pressed="false" style="--ink:#087362;--paper:#daf4e9">社会</button>
 <button data-filter="science" aria-pressed="false" style="--ink:#975008;--paper:#fff0cb">理科</button>
-</nav></header>
+</nav></div></header>
+<div class="wrap">
 <main aria-live="polite">
 <!-- 教材を増やすときは該当教科の section 内に a class="card" を追加。件数は自動集計。 -->
 <section data-subject="math" aria-labelledby="math-title" style="--ink:#2857bc;--paper:#e3edff">
@@ -103,6 +106,10 @@ main{grid-template-columns:1fr;gap:10px}h2{font-size:19px;margin-bottom:12px;pad
 <footer><span>自分の勉強用に作ったアプリをまとめています。</span><span>© meta-masa</span></footer>
 </div>
 <script>
+const header=document.querySelector('header')
+if(window.ResizeObserver)new ResizeObserver(()=>{
+ document.documentElement.style.setProperty('--header-height',header.offsetHeight+12+'px')
+}).observe(header)
 for(const section of document.querySelectorAll('main section')){
  const count=section.querySelector('h2 span')
  count.textContent=section.querySelectorAll('.card').length+'件'
@@ -123,6 +130,7 @@ for(const b of filters)b.addEventListener('click',()=>{
  const key=b.dataset.filter
  history.pushState(null,'',key==='all'?location.pathname+location.search:'#'+key)
  applyFilter()
+ window.scrollTo(0,0)
 })
 window.addEventListener('popstate',applyFilter)
 window.addEventListener('hashchange',applyFilter)
