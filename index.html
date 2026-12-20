@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faf9f4">
+<title>まなびラボ｜算数・社会・理科</title>
+<meta name="description" content="積み木を動かす、日本地図を調べる、回路をつくる。まなびラボの3つの教材をブラウザで楽しもう。">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf9f4;color:#1c334b;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic",system-ui,sans-serif}
+.wrap{max-width:1150px;width:90%;margin:auto}
+header,footer,.bottom,.tag{display:flex;align-items:center;justify-content:space-between}
+header{height:88px;border-bottom:1px solid #dadfdc}
+.brand{display:flex;align-items:center;gap:12px;font-size:23px;letter-spacing:.05em;font-weight:900}
+.small{font-size:12px;font-weight:700;letter-spacing:.15em;color:#54687a}
+main{padding:clamp(36px,7vh,84px) 0}
+h1{font-size:clamp(30px,4vw,48px);letter-spacing:.045em;line-height:1.4;margin:0 0 12px;font-weight:900}
+mark{color:inherit;background:linear-gradient(transparent 72%,#ffdf81 72%,#ffdf81 92%,transparent 92%)}
+p{margin:0;color:#536579;line-height:1.8}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px}
+a{border:1px solid #dce1df;background:white;border-radius:24px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 5px 0 #1c334b09;transition:transform .18s,box-shadow .18s;display:flex;flex-direction:column}
+a:hover,a:focus-visible{transform:translateY(-5px);box-shadow:0 12px 24px #1c334b16;border-color:var(--ink)}
+a:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+.art{background-color:var(--paper);background-image:radial-gradient(#17314b18 1px, transparent 1.2px);background-size:16px 16px;position:relative}
+.art svg{display:block;width:100%;height:clamp(187px,18vw,234px)}
+.tag{position:absolute;top:16px;left:16px;background:#ffffffe8;color:var(--ink);border-radius:10px;font-size:14px;padding:5px 12px;font-weight:800;letter-spacing:.08em}
+.info{padding:23px 24px;display:flex;flex-direction:column;flex:1}
+h2{margin:0 0 10px;font-size:clamp(21px,2.1vw,27px)}
+.info p{font-size:15px;margin-bottom:22px}
+.bottom{margin-top:auto;color:var(--ink);font-weight:800;border-top:1px solid #edf0ef;padding-top:15px}
+.arrow{border-radius:50%;width:36px;height:36px;display:grid;place-items:center;background:var(--ink);color:white;font:24px system-ui}
+footer{border-top:1px solid #dadfdc;padding:23px 0 32px}
+@media(max-width:800px){nav{grid-template-columns:1fr;gap:18px;margin-top:22px}a{display:grid;grid-template-columns:36% 1fr;border-radius:18px}.art{display:grid;align-items:center;padding-top:15px}.art svg{height:auto}.tag{top:9px;left:9px;font-size:12px;padding:3px 8px}.info{padding:16px}.info p{font-size:14px;margin-bottom:10px;line-height:1.6}.bottom{padding-top:8px;font-size:14px}.arrow{width:26px;height:26px;font-size:18px}header{height:68px}.brand{font-size:19px;gap:7px}header .small{display:none}h1{font-size:clamp(23px,6.4vw,34px)}main>p{font-size:14px}main{padding:28px 0}.small{font-size:10px}}
+@media(prefers-reduced-motion:reduce){a{transition:none}}
+</style>
+</head>
+<body><div class="wrap">
+<header><div class="brand"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="18" height="18" rx="5" fill="#4879ed"/><circle cx="30" cy="10" r="9" fill="#ffba37"/><path d="M1 39L10 21L19 39Z" fill="#18a689"/><path d="M21 21h18v18a18 18 0 0 1-18-18" fill="#244566"/></svg>まなびラボ</div><span class="small">算数　／　社会　／　理科</span></header>
+<main>
+<h1>今日は、<mark>何を試す？</mark></h1>
+<p>気になるラボを選んで、手を動かしてみよう。</p>
+<nav aria-label="教材一覧">
+<a href="https://meta-masa.github.io/3D_Space_study/" style="--ink:#2857bc;--paper:#e3edff">
+<div class="art"><span class="tag">算数</span>
+<svg viewBox="0 0 320 210" aria-hidden="true">
+<defs><g id="cube" stroke="#24486d" stroke-width="2.7" stroke-linejoin="round"><path fill="currentColor" d="M0 0l40 20v46L0 46Z"/><path fill="currentColor" d="M40 20L80 0v46L40 66Z"/><path fill="#14387b" opacity=".24" stroke="none" d="M40 20L80 0v46L40 66Z"/><path fill="currentColor" d="M0 0l40-20L80 0 40 20Z"/><path fill="white" opacity=".32" stroke="none" d="M0 0l40-20L80 0 40 20Z"/></g></defs>
+<path d="M53 140l106-53 112 56-106 54Z" fill="#ccdcf6"/>
+<use href="#cube" x="120" y="83" color="#6ca5ff"/><use href="#cube" x="78" y="104" color="#6ca5ff"/><use href="#cube" x="162" y="104" color="#48c9b4"/><use href="#cube" x="120" y="125" color="#6ca5ff"/><use href="#cube" x="120" y="36" color="#ffbc42"/>
+<path d="M219 50h38m-9-8 9 8-9 8M67 118V75m-8 9 8-9 8 9" fill="none" stroke="#4168a6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></div>
+<div class="info"><h2>立体ラボ</h2><p>積み木を動かしたり、のばしたり。いろいろな方向から形を見てみよう。</p><div class="bottom">立体をつくる<span class="arrow" aria-hidden="true">→</span></div></div></a>
+<a href="https://meta-masa.github.io/Geography_Lab/" style="--ink:#087362;--paper:#daf4e9">
+<div class="art"><span class="tag">社会</span>
+<svg viewBox="0 0 320 210" aria-hidden="true">
+<g stroke="#235361" stroke-width="3" stroke-linejoin="round"><path fill="#fffdf2" d="M52 93l70-22 72 22 62-22 17 91-74 24-79-22-79 22Z"/><path fill="#99dce3" d="M61 102l61-19 72 22 54-18 12 67-61 20-79-22-66 18Z"/>
+<path fill="#60c698" stroke="none" d="M54 170l4-32 30-14 9 9 35-20 21 14-9 16-24 9ZM177 100l17 5 54-18 5 30-24 13-16-7-10 17-25-8Z"/>
+<path d="M122 71l-2 93m74-71 5 93" opacity=".45"/><path d="M81 145q14-24 37-11t46-13" fill="none" stroke-dasharray="5 5"/>
+<path fill="#ff785c" d="M168 129Q129 87 129 65a39 39 0 1 1 78 0q0 22-39 64Z"/><circle cx="168" cy="65" r="15" fill="#fffdf2"/></g></svg></div>
+<div class="info"><h2>地理ラボ</h2><p>日本地図を大きくして、気になる都道府県の場所と名前を調べよう。</p><div class="bottom">日本地図を見る<span class="arrow" aria-hidden="true">→</span></div></div></a>
+<a href="https://meta-masa.github.io/electricity/" style="--ink:#975008;--paper:#fff0cb">
+<div class="art"><span class="tag">理科</span>
+<svg viewBox="0 0 320 210" aria-hidden="true">
+<circle cx="160" cy="95" r="76" fill="#ffe38b"/><g stroke="#573d27" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.5" fill="none">
+<path d="M137 146c0-24-31-29-31-66a54 54 0 0 1 108 0c0 37-31 42-31 66Z" fill="#ffcf3a"/>
+<path d="M149 146l-10-62 21 18 21-18-10 62"/><path d="M123 71q4-20 23-26" stroke="white" stroke-width="8"/>
+<path fill="#455d77" d="M147 172h26a13 13 0 0 1-26 0Z"/><rect x="134" y="141" width="52" height="33" rx="9" fill="#a5c3d6"/><path d="M136 154l48-4m-48 15 48-4"/>
+<path d="M90 42L77 29m8 54H64m27 37-16 12m155-90 13-13m-8 54h21m-27 37 16 12" stroke="#d78913" stroke-width="5"/></g></svg></div>
+<div class="info"><h2>電気回路ラボ</h2><p>電池と豆電球をつないで、つなぎ方で明るさがどう変わるか試そう。</p><div class="bottom">回路をつくる<span class="arrow" aria-hidden="true">→</span></div></div></a>
+</nav>
+</main>
+<footer class="small"><span>まなびラボ</span><span>© meta-masa</span></footer>
+</div></body></html>
