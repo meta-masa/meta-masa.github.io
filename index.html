@@ -15,16 +15,25 @@ header,footer,.bottom,h2,nav{display:flex;align-items:center;justify-content:spa
 header{padding:44px 0 32px;gap:20px;flex-wrap:wrap}
 h1{font-size:clamp(26px,3vw,36px);margin:0;letter-spacing:.045em}
 nav{gap:10px}
-nav a{padding:9px 18px;background:white;border:1px solid #d9dfdf;border-radius:30px;font-size:15px;font-weight:700;display:flex;align-items:center;gap:10px}
-nav a:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--ink)}
+nav button{font-family:inherit;color:inherit;cursor:pointer;padding:9px 18px;background:white;border:1px solid #d9dfdf;border-radius:30px;font-size:15px;font-weight:700;display:flex;align-items:center;gap:10px}
+nav button:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--ink)}
 a{color:inherit;text-decoration:none}
 a:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
-nav a:hover{background:var(--paper)}
+nav button:hover{background:var(--paper)}
 main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 section{scroll-margin-top:12px}
 h2{margin:0 0 18px;padding:15px 4px 0;border-top:4px solid var(--ink);color:var(--ink);font-size:23px}
 h2 span{font-size:13px;border-radius:24px;background:var(--paper);padding:5px 12px}
-section:target h2 span{background:var(--ink);color:white}
+nav button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+nav button[aria-pressed=true]:before{background:white}
+nav button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+nav button[data-filter=all]:before{display:none}
+@media(min-width:801px){
+main.filtered{display:block}
+.filtered section:not([hidden]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:24px}
+.filtered h2{grid-column:1/-1}
+}
+@media(max-width:420px){nav button{font-size:13px;white-space:nowrap}}
 p{margin:0;color:#536579;line-height:1.8}
 .card{margin-bottom:22px;border:1px solid #dce1df;background:white;border-radius:24px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 5px 0 #1c334b09;transition:transform .18s,box-shadow .18s;display:flex;flex-direction:column}
 .card:hover,.card:focus-visible{transform:translateY(-5px);box-shadow:0 12px 24px #1c334b16;border-color:var(--ink)}
@@ -41,7 +50,7 @@ footer{border-top:1px solid #dadfdc;padding:23px 0 32px}
 footer{font-size:13px;color:#566776;gap:10px;flex-wrap:wrap;margin-top:20px}
 @media(min-width:801px){.info p{min-height:5.4em}}
 @media(max-width:800px){
-header{padding:26px 0 22px;gap:16px}nav{width:100%;gap:8px}nav a{flex:1;justify-content:center;padding:8px 0;gap:6px}
+header{padding:26px 0 22px;gap:16px}nav{width:100%;gap:8px}nav button{flex:1;justify-content:center;padding:8px 0;gap:6px}
 main{grid-template-columns:1fr;gap:10px}h2{font-size:19px;margin-bottom:12px;padding-top:9px;border-width:3px}
 .card{display:grid;grid-template-columns:36% 1fr;border-radius:18px;margin-bottom:16px}.art{display:grid;align-items:center}.art svg{height:auto}
 .info{padding:15px}h3{font-size:19px;margin-bottom:5px}.info p{font-size:14px;margin-bottom:10px;line-height:1.6}.bottom{padding-top:8px;font-size:14px}.arrow{width:26px;height:26px;font-size:18px}footer{font-size:12px}
@@ -50,14 +59,15 @@ main{grid-template-columns:1fr;gap:10px}h2{font-size:19px;margin-bottom:12px;pad
 </style></head>
 <body><div class="wrap">
 <header><h1>学習用アプリ一覧</h1>
-<nav aria-label="教科別の目次">
-<a href="#math" style="--ink:#2857bc;--paper:#e3edff">算数</a>
-<a href="#social" style="--ink:#087362;--paper:#daf4e9">社会</a>
-<a href="#science" style="--ink:#975008;--paper:#fff0cb">理科</a>
+<nav aria-label="教科で絞り込み">
+<button data-filter="all" aria-pressed="true" style="--ink:#1c334b;--paper:#e7edf3">すべて</button>
+<button data-filter="math" aria-pressed="false" style="--ink:#2857bc;--paper:#e3edff">算数</button>
+<button data-filter="social" aria-pressed="false" style="--ink:#087362;--paper:#daf4e9">社会</button>
+<button data-filter="science" aria-pressed="false" style="--ink:#975008;--paper:#fff0cb">理科</button>
 </nav></header>
-<main>
+<main aria-live="polite">
 <!-- 教材を増やすときは該当教科の section 内に a class="card" を追加。件数は自動集計。 -->
-<section id="math" aria-labelledby="math-title" style="--ink:#2857bc;--paper:#e3edff">
+<section data-subject="math" aria-labelledby="math-title" style="--ink:#2857bc;--paper:#e3edff">
 <h2 id="math-title">算数<span hidden></span></h2>
 <a class="card" href="https://meta-masa.github.io/3D_Space_study/"><div class="art">
 <svg viewBox="0 0 320 210" aria-hidden="true">
@@ -68,7 +78,7 @@ main{grid-template-columns:1fr;gap:10px}h2{font-size:19px;margin-bottom:12px;pad
 </svg></div>
 <div class="info"><h3>立体ラボ</h3><p>積み木を動かしたり、のばしたり。いろいろな方向から形を見てみよう。</p><div class="bottom">立体をつくる<span class="arrow" aria-hidden="true">→</span></div></div></a>
 </section>
-<section id="social" aria-labelledby="social-title" style="--ink:#087362;--paper:#daf4e9">
+<section data-subject="social" aria-labelledby="social-title" style="--ink:#087362;--paper:#daf4e9">
 <h2 id="social-title">社会<span hidden></span></h2>
 <a class="card" href="https://meta-masa.github.io/Geography_Lab/"><div class="art">
 <svg viewBox="0 0 320 210" aria-hidden="true">
@@ -78,7 +88,7 @@ main{grid-template-columns:1fr;gap:10px}h2{font-size:19px;margin-bottom:12px;pad
 <path fill="#ff785c" d="M168 129Q129 87 129 65a39 39 0 1 1 78 0q0 22-39 64Z"/><circle cx="168" cy="65" r="15" fill="#fffdf2"/></g></svg></div>
 <div class="info"><h3>地理ラボ</h3><p>日本地図を大きくして、気になる都道府県の場所と名前を調べよう。</p><div class="bottom">日本地図を見る<span class="arrow" aria-hidden="true">→</span></div></div></a>
 </section>
-<section id="science" aria-labelledby="science-title" style="--ink:#975008;--paper:#fff0cb">
+<section data-subject="science" aria-labelledby="science-title" style="--ink:#975008;--paper:#fff0cb">
 <h2 id="science-title">理科<span hidden></span></h2>
 <a class="card" href="https://meta-masa.github.io/electricity/"><div class="art">
 <svg viewBox="0 0 320 210" aria-hidden="true">
@@ -98,5 +108,24 @@ for(const section of document.querySelectorAll('main section')){
  count.textContent=section.querySelectorAll('.card').length+'件'
  count.hidden=false
 }
+const main=document.querySelector('main')
+const subjects=[...main.querySelectorAll('section')]
+const filters=document.querySelectorAll('button[data-filter]')
+function applyFilter(){
+ const key=location.hash.slice(1)
+ const selected=subjects.some(s=>s.dataset.subject===key)?key:'all'
+ main.classList.toggle('filtered',selected!=='all')
+ for(const s of subjects)s.hidden=selected!=='all'&&s.dataset.subject!==selected
+ for(const b of filters)b.setAttribute('aria-pressed',String(b.dataset.filter===selected))
+}
+for(const b of filters)b.addEventListener('click',()=>{
+ if(b.getAttribute('aria-pressed')==='true')return
+ const key=b.dataset.filter
+ history.pushState(null,'',key==='all'?location.pathname+location.search:'#'+key)
+ applyFilter()
+})
+window.addEventListener('popstate',applyFilter)
+window.addEventListener('hashchange',applyFilter)
+applyFilter()
 </script>
 </body></html>
