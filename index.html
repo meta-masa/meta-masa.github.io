@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#faf9f4">
-<title>学習用アプリ一覧｜算数・社会・理科</title>
-<meta name="description" content="積み木を動かす、日本地図を調べる、回路をつくる。学習用アプリをブラウザで楽しもう。">
+<title>学習用アプリ一覧｜算数・社会・理科・国語</title>
+<meta name="description" content="積み木を動かす、日本地図を調べる、回路をつくる、漢字を書く。学習用アプリをブラウザで楽しもう。">
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#faf9f4;color:#1c334b;font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic",system-ui,sans-serif}
@@ -66,6 +66,7 @@ main{grid-template-columns:1fr;gap:10px}h2{font-size:19px;margin-bottom:12px;pad
 <button data-filter="math" aria-pressed="false" style="--ink:#2857bc;--paper:#e3edff">算数</button>
 <button data-filter="social" aria-pressed="false" style="--ink:#087362;--paper:#daf4e9">社会</button>
 <button data-filter="science" aria-pressed="false" style="--ink:#975008;--paper:#fff0cb">理科</button>
+<button data-filter="japanese" aria-pressed="false" style="--ink:#a43155;--paper:#ffe9ef">国語</button>
 </nav></div></header>
 <div class="wrap">
 <main aria-live="polite">
@@ -139,6 +140,16 @@ main{grid-template-columns:1fr;gap:10px}h2{font-size:19px;margin-bottom:12px;pad
 <path fill="#455d77" d="M147 172h26a13 13 0 0 1-26 0Z"/><rect x="134" y="141" width="52" height="33" rx="9" fill="#a5c3d6"/><path d="M136 154l48-4m-48 15 48-4"/>
 <path d="M90 42L77 29m8 54H64m27 37-16 12m155-90 13-13m-8 54h21m-27 37 16 12" stroke="#d78913" stroke-width="5"/></g></svg></div>
 <div class="info"><h3>電気回路ラボ</h3><p>電池と豆電球をつないで、つなぎ方で明るさがどう変わるか試そう。</p><div class="bottom">回路をつくる<span class="arrow" aria-hidden="true">→</span></div></div></a>
+</section>
+<section data-subject="japanese" aria-labelledby="japanese-title" style="--ink:#a43155;--paper:#ffe9ef">
+<h2 id="japanese-title">国語<span hidden></span></h2>
+<a class="card" href="./Kanji_Lab/"><div class="art"><svg viewBox="0 0 340 210" aria-hidden="true">
+<g transform="rotate(-6 120 105)">
+<rect x="47" y="28" width="155" height="155" rx="13" fill="white" stroke="#a43155" stroke-width="3"/>
+<path d="M47 105H202M124 28V183" stroke="#ebb4c5" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="124" y="147" text-anchor="middle" font-size="108" font-weight="bold" fill="#1c334b">漢</text></g>
+<image href="./Kanji_Lab/penguin.svg" x="154" y="90" width="178" height="106"/>
+</svg></div><div class="info"><h3>漢字ラボ</h3><p>小学3〜6年生の漢字を手書きで練習しよう。書き順や熟語の読み方も確認できるよ。</p><div class="bottom">漢字を練習する<span class="arrow" aria-hidden="true">→</span></div></div></a>
 </section>
 </main>
 <footer><span>自分の勉強用に作ったアプリをまとめています。</span><span>© meta-masa</span></footer>
